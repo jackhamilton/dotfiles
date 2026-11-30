@@ -9,7 +9,11 @@ font-size = 16
 font-size = 14
 {{ end }}
 
+{{ if eq .chezmoi.os "darwin" }}
+command = {{ .chezmoi.homeDir }}/.nix-profile/bin/fish
+{{ else }}
 command = fish
+{{ end }}
 config-file = ?../themester/ghostty.conf
 theme = Gruvbox Dark
 scrollbar = system
