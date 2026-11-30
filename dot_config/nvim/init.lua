@@ -1,4 +1,4 @@
-zim.cmd('runtime vim/vs-setup.vim')
+vim.cmd('runtime vim/vs-setup.vim')
 vim.g.mapleader = " "
 vim.o.shell = "fish"
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
