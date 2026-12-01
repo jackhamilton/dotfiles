@@ -99,7 +99,8 @@ vim.lsp.enable({
     'ts_ls',
     'yamlls',
     'action_ls',
-    "gh_actions_ls"
+    'gh_actions_ls',
+    'roc'
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {

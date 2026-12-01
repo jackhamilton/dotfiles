@@ -15,6 +15,9 @@ require("core.lsp")
 --- FILETYPE
 require("core.filetypes")
 
+--- Folding
+require("core.folding").setup()
+
 ---- Make all vim.notify calls use Snacks' notifier
 local Snacks = require("snacks")
 vim.notify = function(msg, level, opts)

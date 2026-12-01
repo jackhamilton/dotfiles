@@ -4,6 +4,11 @@ return {
         lazy = false,
         build = ":TSUpdate",
         config = function()
+            local treesitter = require("nvim-treesitter")
+            local source = debug.getinfo(treesitter.setup, "S").source:sub(2)
+            local pluginRoot = vim.fs.dirname(vim.fs.dirname(vim.fs.dirname(source)))
+            vim.opt.rtp:prepend(vim.fs.joinpath(pluginRoot, "runtime"))
+
             local group = vim.api.nvim_create_augroup("treesitter_features", { clear = true })
 
             vim.api.nvim_create_autocmd("FileType", {

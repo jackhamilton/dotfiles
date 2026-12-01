@@ -1,8 +1,17 @@
+{{ if eq .chezmoi.os "darwin" }}
+font-family = Monaspace
+font-style = Medium
+font-family-bold = Monaspace
+font-style-bold = Bold
+font-family-bold-italic = Monaspace
+font-style-bold-italic = Bold Italic
+{{ else }}
 font-family = RobotoMono Nerd Font Mono
 font-family-bold = RobotoMono Nerd Font Mono
 font-style-bold = Bold
 font-family-bold-italic = RobotoMono Nerd Font Mono
 font-style-bold-italic = Bold Italic
+{{ end }}
 {{ if eq .chezmoi.os "darwin" }}
 font-size = 16
 {{ else }}

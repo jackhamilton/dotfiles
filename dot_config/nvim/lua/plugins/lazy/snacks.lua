@@ -80,19 +80,12 @@ return {
                         ["<C-kEnter>"] = { "confirm", mode = { "n", "i" } },
                     },
                 },
-                preview = {
-                    wo = {
-                        -- Avoid creating a parser-less Tree-sitter fold cache
-                        -- before the previewer has detected the item's language.
-                        foldmethod = "manual",
-                    },
-                },
             },
             config = function(opts)
                 local onChange = opts.on_change
                 opts.on_change = function(picker, item)
                     if onChange then onChange(picker, item) end
-                    require("utils.origami_outline").refreshPicker(picker)
+                    require("core.folding").applyPreview(picker, item)
                 end
 
                 local onShow = opts.on_show

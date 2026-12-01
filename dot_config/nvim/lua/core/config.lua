@@ -56,9 +56,9 @@ vim.opt.termguicolors = true
 
 -- Columns and characters
 -- vim.opt.signcolumn = "auto:1-3"
--- vim.opt.foldenable = true
--- vim.opt.foldlevel = 99
--- vim.opt.foldcolumn = "auto:2"
+vim.opt.foldenable = false
+vim.opt.foldmethod = "manual"
+vim.opt.foldlevelstart = 0
 
 vim.opt.fillchars = {
     eob = " ",
