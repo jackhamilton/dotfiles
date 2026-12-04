@@ -1,0 +1,14 @@
+hl.config({
+    input = {
+        kb_layout = "us",
+        {{ if eq .chezmoi.hostname "nixos-laptop" -}}
+        kb_variant = "colemak_dh",
+        {{ end -}}
+        follow_mouse = 1,
+        sensitivity = 0.9,
+        accel_profile = "flat",
+        touchpad = { natural_scroll = false },
+    },
+})
+
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
