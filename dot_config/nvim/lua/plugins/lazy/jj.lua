@@ -13,7 +13,7 @@ return {
         },
         keys = {
             { "<leader>jD", function()
-                require("jj.diff").diff_revisions({ left = "@", right = "trunk()" })
+                require("jj.diff").diff_revisions({ left = "trunk()", right = "@" })
             end, desc = "Review changes from trunk" },
             { "<leader>jH", jj("diff_history @..trunk()"), desc = "Review change history from trunk" },
             { "<leader>jd", function()
