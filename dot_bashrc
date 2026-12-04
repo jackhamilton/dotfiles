@@ -1,6 +1,10 @@
 
-export PATH="$PATH:/opt/homebrew/bin/"
+if [[ "$OSTYPE" == darwin* ]]; then
+    export PATH="$PATH:/opt/homebrew/bin/"
+fi
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 
-source /Users/jackhamilton/.config/broot/launcher/bash/br
+if [[ -r "$HOME/.config/broot/launcher/bash/br" ]]; then
+    source "$HOME/.config/broot/launcher/bash/br"
+fi
