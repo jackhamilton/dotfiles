@@ -8,6 +8,12 @@ hl.window_rule({
 -- Native dialogs include browser extension passkey prompts and app file pickers.
 hl.window_rule({ match = { modal = true }, float = true, center = true })
 
+hl.window_rule({
+    match = { title = "^(Open File|Select a File|Open Folder|Save As|File Upload)(.*)$" },
+    float = true,
+    center = true,
+})
+
 local floatingClasses = {
     "^blueman-manager$",
     "^pavucontrol$",
@@ -22,7 +28,9 @@ local floatingClasses = {
     "^ca.desrt.dconf-editor$",
     "^org.freedesktop.Piper$",
     "^steam$",
-    ".*Paradox.*",
+    "^Paradox Launcher$",
+    "^gnome-calculator$",
+    "^org.gnome.Calculator$",
 }
 
 for _, class in ipairs(floatingClasses) do
