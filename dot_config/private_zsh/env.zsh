@@ -5,7 +5,11 @@ fi
 # The guard is exported by Home Manager, so child shells can inherit it without
 # inheriting the corresponding variables. Always initialize this shell.
 unset __HM_SESS_VARS_SOURCED
-source "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+if [[ -r "/etc/profiles/per-user/$(id -un)/etc/profile.d/hm-session-vars.sh" ]]; then
+    source "/etc/profiles/per-user/$(id -un)/etc/profile.d/hm-session-vars.sh"
+elif [[ -r "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]]; then
+    source "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+fi
 export _JAVA_AWT_WM_NONREPARENTING=1
 export SDL_VIDEODRIVER='wayland,x11,windows'
 
@@ -27,7 +31,6 @@ if [[ $(uname) == "Darwin" ]]; then
 else
     export PATH="$PATH:$HOME/Android/Sdk/platform-tools"
     export ANDROID_HOME="$HOME/Android/sdk"
-    export XDG_DATA_DIRS=$XDG_DATA_DIRS:/usr/share:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share:/run/current-system/sw/share:/nix/var/nix/profiles/default/share
 fi
 export RUSTC_WRAPPER=sccache
 export HOMEBREW_AUTO_UPDATE_SECS=604800

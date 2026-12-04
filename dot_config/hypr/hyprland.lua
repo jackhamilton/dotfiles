@@ -104,12 +104,6 @@ hl.env("QT_QUICK_CONTROLS_STYLE", "Fusion")
 
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
-hl.env("XDG_DATA_DIRS", os.getenv("HOME") .. "/.nix-profile/share:" .. os.getenv("HOME") .. "/.local/share:/usr/local/share:/usr/share")
-
-hl.env("PATH", os.getenv("HOME") .. "/.nix-profile/bin:" .. os.getenv("PATH"))
-
-hl.env("XDG_CONFIG_DIRS", os.getenv("HOME") .. "/.nix-profile/etc/xdg:/etc/xdg")
-
 --##################
 
 --## PERMISSIONS ###

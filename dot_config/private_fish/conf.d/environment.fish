@@ -28,7 +28,11 @@ if test -e "$HOME/.gtkrc-2.0"
     set -gx GTK2_RC_FILES "$HOME/.gtkrc-2.0"
 end
 
-fish_add_path --prepend "$HOME/.nix-profile/bin" "$HOME/bin" /usr/local/bin /opt/homebrew/bin
+set -l nix_user_profile "/etc/profiles/per-user/"(id -un)
+if not test -d "$nix_user_profile/bin"
+    fish_add_path --prepend "$HOME/.nix-profile/bin"
+end
+fish_add_path --prepend "$HOME/bin" /usr/local/bin /opt/homebrew/bin
 fish_add_path --append "$HOME/.cargo/bin" "$HOME/.local/bin"
 
 if test -x "$HOME/.local/share/tmux-window-name-venv/bin/python3"
