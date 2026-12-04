@@ -4,18 +4,21 @@ rex.mode("resize", { exclusive = true })
 rex.bind("resize/escape", "client.mode.exit")
 rex.bind("resize/enter", "client.mode.exit")
 
--- Let AeroSpace handle its Command shortcuts while Rex is focused.
-for _, key in ipairs({
-  "cmd+left",
-  "cmd+down",
-  "cmd+up",
-  "cmd+right",
-  "cmd+shift+left",
-  "cmd+shift+down",
-  "cmd+shift+up",
-  "cmd+shift+right",
-}) do
-  rex.unbind(key)
+-- Let window-manager shortcuts reach AeroSpace (Super is Command on macOS).
+local window_manager_keys = {
+  "tab", "enter", "left", "down", "up", "right",
+  "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
+  "a", "c", "d", "e", "f", "h", "j", "p", "q", "r", "s", "v", "w",
+  "minus", "space",
+}
+
+for _, key in ipairs(window_manager_keys) do
+  rex.unbind("cmd+" .. key)
+  rex.unbind("cmd+shift+" .. key)
+end
+
+for _, key in ipairs({ "f", "q" }) do
+  rex.unbind("cmd+alt+" .. key)
 end
 
 rex.bind("ctrl+b>x", "pane.close")
