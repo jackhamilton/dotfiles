@@ -18,10 +18,10 @@ return {
             })
         end,
         keys = {
-            { "<leader>Dn", function() require("neotest").run.run() end, desc = "Run nearest test" },
-            { "<leader>Df", function() require("neotest").run.run(vim.fn.expand("%")) end, desc = "Run test file" },
-            { "<leader>Dd", function() require("neotest").run.run({ strategy = "dap" }) end, desc = "Debug nearest test" },
-            { "<leader>Ds", function() require("neotest").run.stop() end, desc = "Stop test" },
+            { "Dtn", function() require("neotest").run.run() end, desc = "Run nearest test" },
+            { "Dtf", function() require("neotest").run.run(vim.fn.expand("%")) end, desc = "Run test file" },
+            { "Dtd", function() require("neotest").run.run({ strategy = "dap" }) end, desc = "Debug nearest test" },
+            { "Dtk", function() require("neotest").run.stop() end, desc = "Stop test" },
         }
     }
 }

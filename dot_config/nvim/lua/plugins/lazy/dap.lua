@@ -68,15 +68,7 @@ return {
                 remap = false,
             },
             {
-                "<leader>Dr",
-                mode = "n",
-                function()
-                    require("dap").repl.open()
-                end,
-                desc = "Open debugger REPL",
-            },
-            {
-                "Dl",
+                "Dal",
                 mode = "n",
                 function()
                     require("dap").run_last()
@@ -98,7 +90,7 @@ return {
                 remap = false,
             },
             {
-                "DC",
+                "DaC",
                 mode = "n",
                 function()
                     require("dap").clear_breakpoints()
@@ -108,7 +100,7 @@ return {
                 remap = false,
             },
             {
-                "Dx",
+                "Dax",
                 mode = "n",
                 function()
                     require("dap").run_to_cursor()
@@ -118,7 +110,7 @@ return {
                 remap = false,
             },
             {
-                "De",
+                "Dae",
                 mode = "n",
                 function()
                     require("dap").set_exception_breakpoints({ "all" })
@@ -136,7 +128,7 @@ return {
                 desc = "Toggle Breakpoint"
             },
             {
-                "DB",
+                "DaB",
                 mode = "n",
                 function()
                     require("dap").list_breakpoints(false)
@@ -157,12 +149,12 @@ return {
         lazy = true,
         keys = {
             {
-                "Dt",
+                "Dv",
                 mode = "n",
                 function()
                     require("dapui").toggle()
                 end,
-                desc = "Toggle"
+                desc = "Toggle Debug UI"
             },
             {
                 "<leader>dw",
