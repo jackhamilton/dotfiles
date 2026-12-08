@@ -5,7 +5,6 @@ return {
         dependencies = {
             "nvim-neotest/nvim-nio",
             "nvim-neotest/neotest-plenary",
-            "rouge8/neotest-rust",
             "nvim-lua/plenary.nvim",
             "antoinemadec/FixCursorHold.nvim",
             "nvim-treesitter/nvim-treesitter"
@@ -14,7 +13,7 @@ return {
             require("neotest").setup({
                 adapters = {
                     require("neotest-plenary"),
-                    require("neotest-rust")
+                    require("rustaceanvim.neotest")
                 }
             })
         end,

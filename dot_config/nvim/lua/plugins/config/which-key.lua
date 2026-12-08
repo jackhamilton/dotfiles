@@ -4,7 +4,7 @@ wk.add({
     { "<leader>b", group = "Buffers" },
     { "<leader>C", group = "Case conversion" },
     { "<leader>Cl", group = "LSP rename" },
-    { "<leader>D", group = "Tests" },
+    { "<leader>D", group = "Debug / tests" },
     { "D", group = "Debugger", mode = "n" },
     { "<leader>e", group = "Edit" },
     { "<leader>f", group = "Files" },

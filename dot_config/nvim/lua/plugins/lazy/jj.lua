@@ -15,10 +15,16 @@ return {
             { "<leader>jD", function()
                 require("jj.diff").diff_revisions({ left = "trunk()", right = "@" })
             end, desc = "Review changes from trunk" },
+            { "<leader>jB", function()
+                require("jj.diff").diff_revisions({ left = "@-", right = "@" })
+            end, desc = "Review changes from parent" },
             { "<leader>jH", jj("diff_history @..trunk()"), desc = "Review change history from trunk" },
             { "<leader>jd", function()
                 require("jj.diff").diff_current({ rev = "trunk()", layout = "vertical" })
             end, desc = "Diff current file from trunk" },
+            { "<leader>jb", function()
+                require("jj.diff").diff_current({ rev = "@-", layout = "vertical" })
+            end, desc = "Diff current file from parent" },
             { "<leader>jj", function()
                 require("jj.picker").status()
             end, desc = "Changed files picker" },

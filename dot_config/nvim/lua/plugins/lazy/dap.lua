@@ -68,6 +68,14 @@ return {
                 remap = false,
             },
             {
+                "<leader>Dr",
+                mode = "n",
+                function()
+                    require("dap").repl.open()
+                end,
+                desc = "Open debugger REPL",
+            },
+            {
                 "Dl",
                 mode = "n",
                 function()
@@ -180,12 +188,20 @@ return {
                 layouts = {
                     {
                         elements = {
-                            { id = "watches", size = 0.67 },
-                            { id = "stacks",  size = 0.33 },
+                            { id = "scopes", size = 0.6 },
+                            { id = "watches", size = 0.4 },
+                        },
+                        position = "right",
+                        size = 48,
+                    },
+                    {
+                        elements = {
+                            { id = "stacks", size = 0.4 },
+                            { id = "repl", size = 0.6 },
                         },
                         position = "bottom",
-                        size = 10,
-                    }
+                        size = 12,
+                    },
                 },
                 wrap = false,
                 icons = {

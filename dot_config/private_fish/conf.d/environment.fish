@@ -20,10 +20,6 @@ if test -r "$HOME/.config/themester/.themecache"
     _apply_themester_environment (command cat "$HOME/.config/themester/.themecache")
 end
 
-if test -d "$HOME/Library/Application Support/jj"
-    set -gx JJ_CONFIG "$HOME/Library/Application Support/jj/config.toml"
-end
-
 if test -e "$HOME/.gtkrc-2.0"
     set -gx GTK2_RC_FILES "$HOME/.gtkrc-2.0"
 end
