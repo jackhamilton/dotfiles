@@ -9,6 +9,23 @@ return {
 
             return {
                 server = {
+                    auto_attach = function(bufnr)
+                        if vim.bo[bufnr].buftype ~= '' then
+                            return false
+                        end
+
+                        local filename = vim.api.nvim_buf_get_name(bufnr)
+                        if not vim.uv.fs_stat(filename) then
+                            return false
+                        end
+
+                        local normalized_filename = vim.fs.normalize(filename):gsub('\\', '/')
+                        if normalized_filename:match('/jj%-resolve%-[^/]+/output_[^/]+%.rs$') then
+                            return false
+                        end
+
+                        return vim.fn.executable('rust-analyzer') == 1
+                    end,
                     default_settings = {
                         ["rust-analyzer"] = {
                             checkOnSave = true,

@@ -1,6 +1,12 @@
 alias ls='ls-wrapper'
 alias cat='command bat -P'
 alias curl='command curlie'
+{{ if eq .chezmoi.os "darwin" }}
+# Nix's Apple SDK sets DEVELOPER_DIR, which breaks LLDB DAP's integrated-terminal attach.
+function nvim --wraps nvim --description 'Launch Neovim without the Nix developer directory'
+    env -u DEVELOPER_DIR (command -s nvim) $argv
+end
+{{ end }}
 alias vdiff='nvim -d'
 alias cedit='chezmoi edit'
 alias capply='chezmoi apply'

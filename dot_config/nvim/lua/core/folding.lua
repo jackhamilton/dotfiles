@@ -95,32 +95,50 @@ local function installQueries()
     end
 end
 
-local function openInitiallyExpandedFolds(win, buf, language)
+local function initializeFoldState(win, buf, language)
     local ok, parser = pcall(vim.treesitter.get_parser, buf, language)
     if not ok or not parser then return end
 
     local queryOk, query = pcall(vim.treesitter.query.get, language, "folds")
     if not queryOk or not query then return end
 
-    local rows = {}
+    local folds = {}
+    local initiallyOpenRows = {}
     for _, tree in ipairs(parser:parse()) do
         for id, node in query:iter_captures(tree:root(), buf) do
-            if query.captures[id] == "initially_open" then
-                local startRow, _, endRow = node:range()
-                if endRow > startRow then rows[startRow + 1] = true end
+            local capture = query.captures[id]
+            local startRow, _, endRow = node:range()
+            if endRow > startRow then
+                if capture == "fold" then
+                    folds[#folds + 1] = { row = startRow + 1, size = endRow - startRow }
+                elseif capture == "initially_open" then
+                    initiallyOpenRows[startRow + 1] = true
+                end
             end
         end
     end
 
-    local orderedRows = {}
-    for row in pairs(rows) do
-        orderedRows[#orderedRows + 1] = row
+    table.sort(folds, function(a, b) return a.size < b.size end)
+    local orderedOpenRows = {}
+    for row in pairs(initiallyOpenRows) do
+        orderedOpenRows[#orderedOpenRows + 1] = row
     end
-    table.sort(orderedRows)
+    table.sort(orderedOpenRows)
 
     vim.api.nvim_win_call(win, function()
         local view = vim.fn.winsaveview()
-        for _, row in ipairs(orderedRows) do
+        for _, fold in ipairs(folds) do
+            local row = fold.row
+            if
+                row <= vim.api.nvim_buf_line_count(buf)
+                and vim.fn.foldlevel(row) > 0
+                and vim.fn.foldclosed(row) < 0
+            then
+                vim.api.nvim_win_set_cursor(win, { row, 0 })
+                vim.cmd("normal! zc")
+            end
+        end
+        for _, row in ipairs(orderedOpenRows) do
             if
                 row <= vim.api.nvim_buf_line_count(buf)
                 and vim.fn.foldlevel(row) > 0
@@ -169,16 +187,14 @@ function M.apply(win, buf)
         vim.wo.foldenable = true
         vim.wo.foldexpr = foldexpr
         vim.wo.foldmethod = "expr"
-        vim.wo.foldlevel = initialFoldLevels[filetype] or 0
+        vim.wo.foldlevel = 99
         vim.cmd("normal! zx")
         if initialFoldLevels[filetype] then
             vim.cmd("normal! zR")
-        else
-            vim.cmd("normal! zM")
         end
         vim.cmd("normal! zv")
     end)
-    if not initialFoldLevels[filetype] then openInitiallyExpandedFolds(win, buf, language) end
+    if not initialFoldLevels[filetype] then initializeFoldState(win, buf, language) end
     initialized_windows[win] = initialized_windows[win] or {}
     initialized_windows[win][buf] = language
 end

@@ -31,6 +31,3 @@ end
 fish_add_path --prepend "$HOME/bin" /usr/local/bin /opt/homebrew/bin
 fish_add_path --append "$HOME/.cargo/bin" "$HOME/.local/bin"
 
-if test -x "$HOME/.local/share/tmux-window-name-venv/bin/python3"
-    fish_add_path --prepend "$HOME/.local/share/tmux-window-name-venv/bin"
-end
