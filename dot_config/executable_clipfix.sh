@@ -1,33 +1,20 @@
 #!/usr/bin/env sh
 
+case "${CLIPBOARD_STATE:-data}" in
+	data) ;;
+	*) exit 0 ;;
+esac
+
+# A marker keeps command substitution from stripping copied trailing newlines.
+original="$(cat && printf '.')" || exit 1
+rewritten="$(printf '%s' "$original" |
+	sed -zE 's|^([[:space:]]*https?://)(www\.)?x\.com([/?#][^[:space:]]*)?([[:space:]]*\.)$|\1fxtwitter.com\3\4|I')" || exit 1
+[ "$rewritten" != "$original" ] || exit 0
+
+# A copied image or other media can also offer a text representation.
 types="$(wl-paste --list-types 2>/dev/null)" || exit 0
-cat >/dev/null
-
-plain_type=
-has_image=false
-while IFS= read -r mime; do
-	case "$mime" in
-		image/*)
-			has_image=true
-			;;
-		text/plain|text/plain\;charset=*)
-			[ -n "$plain_type" ] || plain_type="$mime"
-			;;
-	esac
-done <<EOF
-$types
-EOF
-
-[ "$has_image" = false ] || exit 0
-[ -n "$plain_type" ] || exit 0
-
-orig="$(wl-paste --no-newline --type "$plain_type" 2>/dev/null)" || exit 0
-[ -n "$orig" ] || exit 0
-
-new="$(printf '%s' "$orig" | sed 's#x\.com#fxtwitter.com#g')"
-
-printf '%s' "$new" | cliphist store
-
-if [ "$new" != "$orig" ]; then
-	printf '%s' "$new" | wl-copy --type text/plain
+if printf '%s\n' "$types" | grep -qE '^(image|audio|video)/'; then
+	exit 0
 fi
+
+printf '%s' "${rewritten%.}" | wl-copy --type text/plain

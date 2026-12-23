@@ -21,7 +21,29 @@ return {
 
             conform.setup({
                 formatters_by_ft = {
+                    c = { "clang-format" },
+                    ["c.doxygen"] = { "clang-format" },
+                    cpp = { "clang-format" },
+                    ["cpp.doxygen"] = { "clang-format" },
+                    objc = { "clang-format" },
+                    objcpp = { "clang-format" },
+                    cuda = { "clang-format" },
                     swift = { "swiftformat" },
+                    lua = { "stylua" },
+                    nix = { "nixfmt" },
+                    yaml = { "prettier" },
+                    ["yaml.docker-compose"] = { "prettier" },
+                    ["yaml.gitlab"] = { "prettier" },
+                    ["yaml.helm-values"] = { "prettier" },
+                    elm = { "elm_format" },
+                    javascript = { "prettier" },
+                    javascriptreact = { "prettier" },
+                    typescript = { "prettier" },
+                    typescriptreact = { "prettier" },
+                    html = { "prettier" },
+                    css = { "prettier" },
+                    scss = { "prettier" },
+                    less = { "prettier" },
                 },
                 formatters = {
                     swiftformat = {

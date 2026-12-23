@@ -18,7 +18,7 @@ bind(mod .. " + V", hl.dsp.window.float(), "Toggle floating")
 bind(mod .. " + D", hl.dsp.exec_cmd(launcher), "Open application launcher")
 bind(mod .. " + P", hl.dsp.window.pseudo(), "Toggle pseudotile")
 bind(mod .. " + J", hl.dsp.layout("togglesplit"), "Toggle split direction")
-bind("CTRL + SHIFT + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"), "Open clipboard history")
+bind("CTRL + ALT + V", hl.dsp.exec_cmd("rofi -modi clipboard:cliphist-rofi -show clipboard"), "Open clipboard history")
 
 local directions = { left = "left", right = "right", up = "up", down = "down" }
 for key, direction in pairs(directions) do

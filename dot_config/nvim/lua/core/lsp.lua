@@ -23,17 +23,26 @@ vim.lsp.config('nixd', {
     },
 })
 
+vim.lsp.config('html', {
+    settings = {
+        css = { validate = true },
+        html = { validate = { styles = true } },
+    },
+})
+
 vim.lsp.enable({
     'clangd',
     'sourcekit',
     'lua_ls',
     'nixd',
-    'ts_ls',
     'yamlls',
-    'action_ls',
     'gh_actions_ls',
     'roc',
-    'elmls'
+    'elmls',
+    'ts_ls',
+    'html',
+    'cssls',
+    'tailwindcss'
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
