@@ -1,10 +1,19 @@
+local nix_runtime = vim.env.NVIM_TREESITTER_RUNTIME
+
 return {
     {
         "nvim-treesitter/nvim-treesitter",
+        dir = nix_runtime,
         lazy = false,
-        build = ":TSUpdate",
+        build = not nix_runtime and ":TSUpdate" or false,
         config = function()
-            local treesitter = require("nvim-treesitter")
+            if nix_runtime then
+                -- Keep user queries first and prefer Nix to parsers left in the data directory.
+                vim.opt.runtimepath:remove(nix_runtime)
+                local paths = vim.opt.runtimepath:get()
+                table.insert(paths, 2, nix_runtime)
+                vim.opt.runtimepath = paths
+            end
 
             local group = vim.api.nvim_create_augroup("treesitter_features", { clear = true })
 

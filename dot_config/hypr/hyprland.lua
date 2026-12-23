@@ -1,6 +1,6 @@
 require("lua.settings")
-require("lua.monitors")
 require("lua.input")
+require("lua.monitors")
 require("lua.workspaces")
 require("lua.bindings")
 require("lua.window-rules")
