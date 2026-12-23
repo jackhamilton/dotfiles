@@ -41,6 +41,7 @@ return {
     {
         "nvim-treesitter/nvim-treesitter-context",
         lazy = false,
+        opts = { max_lines = 4 },
         dependencies = {
             "nvim-treesitter/nvim-treesitter",
         },
